@@ -1,0 +1,52 @@
+from django.conf import settings
+from django.db import models
+
+
+class JobDescription(models.Model):
+    title = models.CharField(max_length=255)
+    raw_text = models.TextField()
+    required_skills = models.JSONField(default=list)
+    min_years_exp = models.FloatField(default=0.0)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class Resume(models.Model):
+    filename = models.CharField(max_length=255)
+    file = models.FileField(upload_to="resumes/", null=True, blank=True)
+    raw_text = models.TextField()
+    anonymized_text = models.TextField()
+    detected_industry = models.CharField(max_length=100, blank=True, default="")
+    years_of_exp = models.FloatField(default=0.0)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return self.filename
+
+
+class ScreeningSession(models.Model):
+    job = models.ForeignKey(JobDescription, on_delete=models.CASCADE, related_name="sessions")
+    weights = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class ScreeningResult(models.Model):
+    session = models.ForeignKey(ScreeningSession, on_delete=models.CASCADE, related_name="results")
+    resume = models.ForeignKey(Resume, on_delete=models.CASCADE)
+    passed_rules = models.BooleanField(default=True)
+    reject_reason = models.CharField(max_length=255, blank=True, default="")
+    tfidf_score = models.FloatField(default=0.0)
+    semantic_score = models.FloatField(default=0.0)
+    rule_score = models.FloatField(default=0.0)
+    final_score = models.FloatField(default=0.0)
+    matched_skills = models.JSONField(default=list)
+    missing_skills = models.JSONField(default=list)
+    explanation = models.JSONField(default=dict)
+
+    class Meta:
+        ordering = ["-passed_rules", "-final_score"]

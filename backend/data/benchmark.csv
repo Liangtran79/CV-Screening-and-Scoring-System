@@ -1,0 +1,16 @@
+pair_id,industry,jd_text,cv_text,label
+P01,IT,"Tuyển Backend Python Django, PostgreSQL, REST API, Docker, 2 năm kinh nghiệm","Lập trình viên Python 3 năm kinh nghiệm xây dựng REST API với Django, PostgreSQL và Docker",1
+P02,IT,"Tuyển Backend Python Django, PostgreSQL, REST API, Docker, 2 năm kinh nghiệm","Kỹ sư phát triển ứng dụng web phía máy chủ bằng Django và cơ sở dữ liệu quan hệ Postgres",1
+P03,IT,"Tuyển Backend Python Django, PostgreSQL, REST API, Docker, 2 năm kinh nghiệm","Chuyên viên thiết kế đồ họa Photoshop, Illustrator, Figma 3 năm kinh nghiệm",0
+P04,Marketing,"Digital Marketing Executive: Facebook Ads, Google Ads, SEO, Content Marketing","3 năm chạy quảng cáo Facebook Ads, Google Ads, tối ưu SEO website và viết bài truyền thông",1
+P05,Marketing,"Digital Marketing Executive: Facebook Ads, Google Ads, SEO, Content Marketing","Nhân viên kinh doanh bất động sản, tìm kiếm khách hàng và chốt hợp đồng",0
+P06,Finance,"Kế toán tổng hợp: báo cáo tài chính, kê khai thuế, phần mềm MISA, Excel","4 năm làm kế toán tổng hợp, lập báo cáo tài chính cuối năm, sử dụng thành thạo MISA và Excel",1
+P07,Finance,"Kế toán tổng hợp: báo cáo tài chính, kê khai thuế, phần mềm MISA, Excel","Lập trình viên ReactJS và TypeScript phát triển giao diện người dùng",0
+P08,HR,"Talent Acquisition Specialist: tuyển dụng IT, phỏng vấn, employer branding","Chuyên viên tuyển dụng nhân sự công nghệ 2 năm kinh nghiệm sàng lọc CV và phỏng vấn ứng viên",1
+P09,HR,"Talent Acquisition Specialist: tuyển dụng IT, phỏng vấn, employer branding","Kỹ sư cơ khí vận hành máy CNC và bảo trì dây chuyền sản xuất",0
+P10,IT,"Frontend Developer React, TypeScript, TailwindCSS, REST API","2 năm làm Frontend sử dụng ReactJS, TypeScript, TailwindCSS kết nối API backend",1
+P11,IT,"Frontend Developer React, TypeScript, TailwindCSS, REST API","Kế toán viên công nợ và xuất hóa đơn điện tử",0
+P12,Marketing,"Performance Marketing: tối ưu ROAS, Google Analytics 4, TikTok Ads","Quản lý ngân sách quảng cáo TikTok và phân tích chỉ số chuyển đổi trên GA4",1
+P13,Finance,"Financial Analyst: financial modeling, SQL, PowerBI, Excel","Chuyên viên phân tích tài chính dùng Excel, PowerBI và truy vấn dữ liệu SQL",1
+P14,IT,"Data Analyst: Python, SQL, PowerBI, thống kê","Sinh viên mới ra trường biết cơ bản HTML, CSS",0
+P15,HR,"HRBP: C&B, tính lương, luật lao động, quan hệ lao động","Nhân sự tổng hợp 3 năm kinh nghiệm tính lương C&B, bảo hiểm xã hội và giải quyết chế độ lao động",1
