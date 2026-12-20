@@ -10,6 +10,11 @@ export async function loginUser(username, password) {
   return data;
 }
 
+export async function registerUser(username, password, role) {
+  const { data } = await api.post("/auth/register", { username, password, role });
+  return data;
+}
+
 export async function logoutUser() {
   const { data } = await api.post("/auth/logout");
   return data;
