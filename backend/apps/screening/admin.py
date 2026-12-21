@@ -9,7 +9,9 @@ class JobDescriptionAdmin(admin.ModelAdmin):
 
 @admin.register(Resume)
 class ResumeAdmin(admin.ModelAdmin):
-    list_display = ("id", "filename", "detected_industry", "years_of_exp", "uploaded_at")
+    list_display = ("id", "filename", "detected_industry", "is_verified", "years_of_exp", "uploaded_at")
+    list_editable = ("detected_industry", "is_verified")
+    list_filter = ("is_verified", "detected_industry")
 
 
 @admin.register(ScreeningSession)

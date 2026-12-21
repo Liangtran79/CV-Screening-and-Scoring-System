@@ -40,7 +40,22 @@ export async function fetchHrHistory() {
   return data;
 }
 
+export async function fetchHrSession(sessionId) {
+  const { data } = await api.get(`/hr/history/${sessionId}`);
+  return data;
+}
+
 export async function fetchBenchmark(rerun = false) {
   const { data } = await api.get("/benchmark", { params: { rerun } });
+  return data;
+}
+
+export async function fetchAiStatus() {
+  const { data } = await api.get("/ai/status");
+  return data;
+}
+
+export async function retrainAiFromDb() {
+  const { data } = await api.post("/ai/retrain");
   return data;
 }

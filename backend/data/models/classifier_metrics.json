@@ -1,0 +1,53 @@
+{
+  "dataset_rows": 196,
+  "industries": [
+    "Advocate",
+    "Arts",
+    "Automation Testing",
+    "Blockchain",
+    "Business Analyst",
+    "Civil Engineer",
+    "Data Science",
+    "Database",
+    "DevOps Engineer",
+    "DotNet Developer",
+    "ETL Developer",
+    "Electrical Engineering",
+    "Finance",
+    "HR",
+    "Hadoop",
+    "Health and fitness",
+    "IT",
+    "Java Developer",
+    "Marketing",
+    "Mechanical Engineer",
+    "Network Security Engineer",
+    "Operations Manager",
+    "PMO",
+    "Python Developer",
+    "SAP Developer",
+    "Sales",
+    "Testing",
+    "Web Designing"
+  ],
+  "best_model": "LinearSVC",
+  "best_macro_f1": 0.7848,
+  "comparison": [
+    {
+      "model": "MultinomialNB",
+      "accuracy": 0.3469,
+      "macro_f1": 0.1996
+    },
+    {
+      "model": "LogisticRegression",
+      "accuracy": 0.7755,
+      "macro_f1": 0.761
+    },
+    {
+      "model": "LinearSVC",
+      "accuracy": 0.7959,
+      "macro_f1": 0.7848
+    }
+  ],
+  "model_path": "H:\\private-IT\\Al-UTH\\backend\\data\\models\\industry_classifier.pkl"
+}

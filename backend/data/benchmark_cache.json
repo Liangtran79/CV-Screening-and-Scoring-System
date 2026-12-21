@@ -1,0 +1,18 @@
+{
+  "dataset_size": 15,
+  "metrics": [
+    {
+      "model_name": "Baseline (TF-IDF)",
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0,
+      "avg_latency_ms": 252.09
+    },
+    {
+      "model_name": "Hybrid (Sentence-BERT)",
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0,
+      "avg_latency_ms": 1420.94
+    }
+  ],
+  "error_cases": []
+}

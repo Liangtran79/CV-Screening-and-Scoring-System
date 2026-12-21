@@ -23,6 +23,7 @@ class Resume(models.Model):
     anonymized_text = models.TextField()
     detected_industry = models.CharField(max_length=100, blank=True, default="")
     years_of_exp = models.FloatField(default=0.0)
+    is_verified = models.BooleanField(default=False, help_text="Đánh dấu đã duyệt nhãn để dùng train lại AI")
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self) -> str:
