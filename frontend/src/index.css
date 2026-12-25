@@ -18,3 +18,24 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes kcvFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.kcv-float {
+  animation: kcvFloat 6s ease-in-out infinite;
+}

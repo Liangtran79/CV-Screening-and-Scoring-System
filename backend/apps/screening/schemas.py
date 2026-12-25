@@ -21,6 +21,9 @@ class CandidateAnalyzeOut(Schema):
     missing_skills: list[str]
     tips: list[str]
     warning: str = ""
+    source_type: str = "text"
+    ocr_preview: str = ""
+    structured_data: dict = Field(default_factory=dict)
 
 
 class RankedCandidateOut(Schema):
@@ -34,6 +37,8 @@ class RankedCandidateOut(Schema):
     matched_skills: list[str]
     missing_skills: list[str]
     explanation: dict = Field(default_factory=dict)
+    source_type: str = "text"
+    ocr_engine: str = ""
 
 
 class HrScreenOut(Schema):

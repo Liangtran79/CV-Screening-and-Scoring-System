@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8000/api",
+  baseURL: import.meta.env.VITE_API_URL || "/api",
   withCredentials: true,
 });
 
@@ -30,6 +30,21 @@ export async function analyzeCandidate(formData) {
   return data;
 }
 
+export async function fetchCandidateHistory() {
+  const { data } = await api.get("/candidate/history");
+  return data;
+}
+
+export async function updateCandidateHistory(id, payload) {
+  const { data } = await api.patch(`/candidate/history/${id}`, payload);
+  return data;
+}
+
+export async function deleteCandidateHistory(id) {
+  const { data } = await api.delete(`/candidate/history/${id}`);
+  return data;
+}
+
 export async function screenHrBatch(formData) {
   const { data } = await api.post("/hr/screen", formData);
   return data;
@@ -45,6 +60,16 @@ export async function fetchHrSession(sessionId) {
   return data;
 }
 
+export async function updateHrSession(sessionId, payload) {
+  const { data } = await api.patch(`/hr/history/${sessionId}`, payload);
+  return data;
+}
+
+export async function deleteHrSession(sessionId) {
+  const { data } = await api.delete(`/hr/history/${sessionId}`);
+  return data;
+}
+
 export async function fetchBenchmark(rerun = false) {
   const { data } = await api.get("/benchmark", { params: { rerun } });
   return data;
@@ -57,5 +82,14 @@ export async function fetchAiStatus() {
 
 export async function retrainAiFromDb() {
   const { data } = await api.post("/ai/retrain");
+  return data;
+}
+
+export async function sendAiChat(message, explainerMode = "auto", audience = "auto") {
+  const { data } = await api.post("/ai/chat", {
+    message,
+    explainer_mode: explainerMode,
+    audience,
+  });
   return data;
 }

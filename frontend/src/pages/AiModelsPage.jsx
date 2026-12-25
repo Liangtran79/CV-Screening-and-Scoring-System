@@ -89,17 +89,23 @@ export default function AiModelsPage() {
           <span className="block text-xs font-semibold text-slate-500 uppercase mb-2">CV lưu trong DB</span>
           <strong className="text-2xl font-bold text-[#1d4ed8]">{status?.db_stats?.total_resumes ?? 0}</strong>
           <small className="block text-xs text-slate-500 mt-1.5">
-            {status?.db_stats?.verified_resumes ?? 0} CV đã duyệt nhãn
+            {status?.db_stats?.verified_resumes ?? 0} đã duyệt · {status?.db_stats?.image_resumes ?? 0} CV ảnh
           </small>
         </div>
 
         <div className="bg-white p-5 rounded-[18px] shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
-          <span className="block text-xs font-semibold text-slate-500 uppercase mb-2">Chế độ giải thích</span>
-          <strong className="text-base font-bold text-slate-900">
-            {status?.llm_configured ? status.llm_model : "Rule-based"}
+          <span className="block text-xs font-semibold text-slate-500 uppercase mb-2">GPU Vision Worker</span>
+          <strong className={`text-base font-bold ${status?.gpu_worker?.online ? "text-emerald-600" : "text-slate-700"}`}>
+            {status?.gpu_worker?.online
+              ? `Online (${status.gpu_worker.gpu?.device || "GPU"})`
+              : status?.gpu_worker?.configured
+              ? "Offline"
+              : "Chưa cấu hình"}
           </strong>
-          <small className="block text-xs text-slate-500 mt-1.5">
-            {status?.llm_configured ? "Đang dùng LLM API" : "Không tốn phí API"}
+          <small className="block text-xs text-slate-500 mt-1.5 truncate">
+            {status?.gpu_worker?.online
+              ? `Engine: ${status.gpu_worker.model || status.gpu_worker.engine}`
+              : status?.gpu_worker?.url || "Đặt AI_GPU_WORKER_URL trong .env"}
           </small>
         </div>
       </div>

@@ -1,21 +1,48 @@
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=cv_screener
+      - POSTGRES_USER=cv_user
+      - POSTGRES_PASSWORD=cv_pass
+    ports:
+      - "5434:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cv_user -d cv_screener"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   backend:
     build: ./backend
     ports:
       - "8000:8000"
     env_file:
       - ./backend/.env.example
+    environment:
+      - DATABASE_URL=postgresql://cv_user:cv_pass@db:5432/cv_screener
+      - ALLOWED_HOSTS=localhost,127.0.0.1,backend
+      - AI_GPU_WORKER_URL=${AI_GPU_WORKER_URL:-}
+      - AI_GPU_API_KEY=${AI_GPU_API_KEY:-}
     volumes:
       - hf_cache:/root/.cache/huggingface
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
 
   frontend:
     build: ./frontend
     ports:
       - "5173:5173"
     environment:
-      - VITE_API_URL=http://localhost:8000/api
+      - VITE_PROXY_TARGET=http://backend:8000
     depends_on:
       - backend
 
 volumes:
+  pg_data:
   hf_cache:
+  media_data:

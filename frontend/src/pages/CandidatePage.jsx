@@ -230,7 +230,6 @@ export default function CandidatePage() {
               value={requiredSkills}
               onChange={(e) => setRequiredSkills(e.target.value)}
               className="w-full border border-slate-300 rounded-[10px] px-3 py-2 text-sm focus:outline-none focus:border-[#2563eb]"
-              placeholder="Python, Django, SQL"
             />
           </div>
           <div>

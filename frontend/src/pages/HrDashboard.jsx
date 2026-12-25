@@ -41,7 +41,7 @@ function exportCsv(jobTitle, results) {
   URL.revokeObjectURL(url);
 }
 
-export default function HrDashboard() {
+export default function HrDashboard({ onOpenHistory }) {
   const [jobTitle, setJobTitle] = useState("");
   const [jdText, setJdText] = useState("");
   const [requiredSkills, setRequiredSkills] = useState("");
@@ -266,7 +266,7 @@ export default function HrDashboard() {
           <input
             type="file"
             multiple
-            accept=".pdf,.docx,.txt"
+            accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp"
             onChange={(e) => setFiles(Array.from(e.target.files || []))}
             className="text-sm"
             required
@@ -375,9 +375,18 @@ export default function HrDashboard() {
 
       {history.length > 0 && (
         <div className="bg-white p-6 rounded-[18px] shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
-          <h2 className="text-lg font-bold text-slate-900 mb-3">
-            Phiên sàng lọc gần đây <span className="text-xs font-normal text-slate-500">(bấm để xem lại)</span>
-          </h2>
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <h2 className="text-lg font-bold text-slate-900">
+              Phiên sàng lọc gần nhất
+            </h2>
+            <button
+              type="button"
+              onClick={() => onOpenHistory?.(null)}
+              className="text-xs font-semibold text-[#2563eb] hover:underline cursor-pointer"
+            >
+              Xem tất cả lịch sử →
+            </button>
+          </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left border-collapse">
               <thead>
@@ -389,10 +398,10 @@ export default function HrDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {history.slice(0, 8).map((h) => (
+                {history.slice(0, 5).map((h) => (
                   <tr
                     key={h.session_id}
-                    onClick={() => handleOpenSession(h.session_id)}
+                    onClick={() => (onOpenHistory ? onOpenHistory(h.session_id) : handleOpenSession(h.session_id))}
                     className="border-b border-slate-100 hover:bg-blue-50/50 cursor-pointer"
                   >
                     <td className="p-3 font-semibold text-[#1d4ed8]">#{h.session_id}</td>

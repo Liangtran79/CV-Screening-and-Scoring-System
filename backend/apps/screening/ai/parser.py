@@ -1,9 +1,14 @@
 import io
 import re
+from .vision_extractor import (
+    extract_cv_from_image_bytes,
+    is_image_filename,
+    render_pdf_pages_to_images,
+)
 
 
-def extract_text_from_bytes(filename: str, file_bytes: bytes) -> tuple[str, str]:
-    """Trích xuất văn bản từ PDF/DOCX/TXT. Trả về (text, warning)."""
+def extract_cv_content(filename: str, file_bytes: bytes) -> dict:
+    """Trích xuất nội dung CV từ PDF/DOCX/TXT/Ảnh (kể cả PDF scan qua Vision AI)."""
     lower = filename.lower()
     if lower.endswith(".pdf"):
         import fitz  # PyMuPDF
@@ -11,9 +16,52 @@ def extract_text_from_bytes(filename: str, file_bytes: bytes) -> tuple[str, str]
         doc = fitz.open(stream=file_bytes, filetype="pdf")
         pages = [page.get_text("text", sort=True) for page in doc]
         text = "\n".join(pages).strip()
-        if not text:
-            return "", "PDF không có lớp văn bản (có thể là file scan/ảnh Canva), cần OCR."
-        return text, ""
+        if len(text) >= 30:
+            return {
+                "text": text,
+                "warning": "",
+                "source_type": "pdf",
+                "structured_data": {},
+                "ocr_confidence": 1.0,
+                "ocr_engine": "pymupdf",
+            }
+
+        # PDF scan/ảnh: chuyển trang sang ảnh và gửi Vision AI
+        page_images = render_pdf_pages_to_images(file_bytes, max_pages=3)
+        texts, structured_merged, confs, engines, warnings = [], {}, [], [], []
+        for idx, img_bytes in enumerate(page_images, start=1):
+            res = extract_cv_from_image_bytes(f"{filename}#page{idx}.png", img_bytes)
+            if res.raw_text:
+                texts.append(res.raw_text)
+            if res.structured_data and not structured_merged:
+                structured_merged = res.structured_data
+            if res.confidence:
+                confs.append(res.confidence)
+            if res.engine != "none":
+                engines.append(res.engine)
+            if res.warning:
+                warnings.append(res.warning)
+
+        merged_text = "\n\n".join(texts).strip()
+        return {
+            "text": merged_text,
+            "warning": "" if merged_text else (warnings[0] if warnings else "PDF không có lớp văn bản, cần Vision/OCR."),
+            "source_type": "pdf_scan",
+            "structured_data": structured_merged,
+            "ocr_confidence": round(sum(confs) / len(confs), 3) if confs else 0.0,
+            "ocr_engine": engines[0] if engines else "none",
+        }
+
+    if is_image_filename(lower):
+        res = extract_cv_from_image_bytes(filename, file_bytes)
+        return {
+            "text": res.raw_text,
+            "warning": res.warning,
+            "source_type": "image",
+            "structured_data": res.structured_data,
+            "ocr_confidence": res.confidence,
+            "ocr_engine": res.engine,
+        }
 
     if lower.endswith(".docx"):
         from docx import Document
@@ -23,12 +71,39 @@ def extract_text_from_bytes(filename: str, file_bytes: bytes) -> tuple[str, str]
         for table in doc.tables:
             for row in table.rows:
                 parts.append(" ".join(cell.text.strip() for cell in row.cells if cell.text.strip()))
-        return "\n".join(parts).strip(), ""
+        return {
+            "text": "\n".join(parts).strip(),
+            "warning": "",
+            "source_type": "docx",
+            "structured_data": {},
+            "ocr_confidence": 1.0,
+            "ocr_engine": "python-docx",
+        }
 
     if lower.endswith(".txt"):
-        return file_bytes.decode("utf-8", errors="ignore").strip(), ""
+        return {
+            "text": file_bytes.decode("utf-8", errors="ignore").strip(),
+            "warning": "",
+            "source_type": "txt",
+            "structured_data": {},
+            "ocr_confidence": 1.0,
+            "ocr_engine": "utf-8",
+        }
 
-    return "", f"Định dạng chưa hỗ trợ: {filename} (chỉ hỗ trợ PDF, DOCX, TXT)."
+    return {
+        "text": "",
+        "warning": f"Định dạng chưa hỗ trợ: {filename} (hỗ trợ PDF, DOCX, TXT, PNG, JPG, WEBP).",
+        "source_type": "unknown",
+        "structured_data": {},
+        "ocr_confidence": 0.0,
+        "ocr_engine": "none",
+    }
+
+
+def extract_text_from_bytes(filename: str, file_bytes: bytes) -> tuple[str, str]:
+    """Trích xuất văn bản từ PDF/DOCX/TXT/Ảnh. Trả về (text, warning)."""
+    res = extract_cv_content(filename, file_bytes)
+    return res["text"], res["warning"]
 
 
 def anonymize_pii(text: str) -> str:
